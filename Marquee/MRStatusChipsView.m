@@ -117,10 +117,6 @@ static const CGFloat MRChipHeightTablet = 32.0;
         CGGradientRelease(gradient);
         CGColorSpaceRelease(space);
 
-        [[UIColor colorWithWhite:1.0 alpha:0.05] setFill];
-        CGContextFillRect(context, CGRectMake(CGRectGetMinX(bounds) + 1.0,
-                                              CGRectGetMinY(bounds) + 1.0,
-                                              CGRectGetWidth(bounds) - 2.0, 1.0));
         CGContextRestoreGState(context);
         [[UIColor colorWithWhite:0.0 alpha:0.55] setStroke];
         path.lineWidth = 1.0;

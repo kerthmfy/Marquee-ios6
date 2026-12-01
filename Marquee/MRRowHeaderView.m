@@ -123,8 +123,6 @@ static const CGFloat MRRowHeaderBadgeSide = 16.0;
         CGContextFillRect(ctx, CGRectMake(x, 0.0, 1.0, height));
     }
 
-    [[UIColor colorWithWhite:1.0 alpha:0.040] setFill];
-    CGContextFillRect(ctx, CGRectMake(0.0, 0.0, width, hairline));
     [[UIColor colorWithWhite:0.0 alpha:0.72] setFill];
     CGContextFillRect(ctx, CGRectMake(0.0, height - hairline, width, hairline));
 }
