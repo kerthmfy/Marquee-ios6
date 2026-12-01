@@ -48,30 +48,16 @@
     <g transform="rotate(-8 512 512)">
       <rect x="150" y="316" width="730" height="392" rx="26" fill="#f3e3bb" mask="url(#ticket)"/>
 
-      <rect x="178" y="344" width="536" height="336" rx="14" fill="none"
-            stroke="#ad3a33" stroke-width="6"/>
+      <rect x="178" y="344" width="674" height="336" rx="14" fill="none"
+            stroke="#ad3a33" stroke-width="8"/>
 
       <g fill="#ad3a33" font-family="Helvetica Neue, Helvetica" font-weight="bold"
-         font-stretch="condensed" font-size="124" text-anchor="middle" letter-spacing="-3">
-        <text x="446" y="470">ADMIT</text>
-        <text x="446" y="596">ONE</text>
+         font-stretch="condensed" font-size="150" text-anchor="middle" letter-spacing="-5">
+        <text x="515" y="490">ADMIT</text>
+        <text x="515" y="642">ONE</text>
       </g>
 
-      <g fill="#ad3a33">
-        <circle cx="760" cy="356" r="4"/>
-        <circle cx="760" cy="396" r="4"/>
-        <circle cx="760" cy="436" r="4"/>
-        <circle cx="760" cy="476" r="4"/>
-        <circle cx="760" cy="516" r="4"/>
-        <circle cx="760" cy="556" r="4"/>
-        <circle cx="760" cy="596" r="4"/>
-        <circle cx="760" cy="636" r="4"/>
-        <circle cx="760" cy="668" r="4"/>
-      </g>
 
-      <text transform="translate(812 512) rotate(90)" x="0" y="0" fill="#ad3a33"
-            font-family="Helvetica Neue, Helvetica" font-weight="bold" font-size="40"
-            text-anchor="middle" letter-spacing="2">No 0001</text>
     </g>
   </g>
 
