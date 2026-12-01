@@ -1,7 +1,9 @@
-# Marquee - An unofficial Simkl client for iOS 6
+# Marquee - Simkl client for iOS 6
+
+Marquee is a standalone, native SimKL client for iOS 6.
 
 <p align="center">
-  <img src="screenshots/ipad-launch.png" width="520"
+  <img src="screenshots/ipad-launch.png" width="520" alt="Marquee launch screen: an Admit One ticket on pinstripe paper">
 </p>
 
 <p align="center">
@@ -94,8 +96,8 @@ location, and `--no-push` keeps everything local for review.
 -  calendar, DVD releases, trailers, comments, social features, or imports.
 - No push notifications, background sync, widgets, analytics, or crash
   reporting.
-- the app icon and launch images are branded and ship in `Marquee/Resources`
-  (`Icon*.png`, `Default*.png`).
+-  app icon and launch image are branded from `docs/brand/marquee-icon.svg` and
+  `docs/brand/marquee-ticket.svg`.
 
 
 ## AI disclosure

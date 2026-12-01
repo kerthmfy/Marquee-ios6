@@ -72,6 +72,10 @@
         self.viewControllers = viewControllers;
         self.selectedIndex = 0;
 
+        // Any sliver the tab bar does not cover should read as canvas, not as a
+        // lighter strip above the bar.
+        self.view.backgroundColor = [MRAppearance groupBackground];
+
         [MRAppearance styleTabBar:self.tabBar];
     }
     return self;

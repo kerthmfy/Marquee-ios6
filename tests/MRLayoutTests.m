@@ -66,6 +66,19 @@ void MRRunMRLayoutTests(void) {
     MRAssertTrue([MRLayout modalContentMaxWidthForDeviceClass:MRDeviceClassTablet] == 540.0,
                  @"pad modal width is 540");
 
+    MRAssertTrue([MRLayout contentColumnInsetForWidth:320.0
+                                         deviceClass:MRDeviceClassPhone] == 0.0,
+                 @"phone bar is the column");
+    MRAssertTrue([MRLayout contentColumnInsetForWidth:768.0
+                                         deviceClass:MRDeviceClassTablet] == 24.0,
+                 @"pad portrait column inset is 24");
+    MRAssertTrue([MRLayout contentColumnInsetForWidth:1024.0
+                                         deviceClass:MRDeviceClassTablet] == 152.0,
+                 @"pad landscape column inset is 152");
+    MRAssertTrue([MRLayout contentColumnInsetForWidth:480.0
+                                         deviceClass:MRDeviceClassTablet] == 0.0,
+                 @"narrow bar has no column inset");
+
     MRAssertTrue([MRLayout heroHeightForDeviceClass:MRDeviceClassPhone
                                         orientation:MRLayoutOrientationPortrait
                                     availableHeight:480.0] == 180.0,

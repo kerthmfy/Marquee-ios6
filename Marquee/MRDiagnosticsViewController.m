@@ -322,7 +322,7 @@ static NSString *MRDiagnosticsByteString(unsigned long long bytes) {
     NSString *title = [self tableView:tableView titleForHeaderInSection:section];
     return title.length > 0
         ? [MRAppearance groupSectionHeaderViewWithTitle:title]
-        : nil;
+        : [MRAppearance sectionSpacerView];
 }
 
 - (UITableViewCell *)valueCellWithTitle:(NSString *)title

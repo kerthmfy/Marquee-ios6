@@ -80,6 +80,10 @@
 // the grouped style is the pinstripe settings head.
 + (UIView *)sectionHeaderViewWithTitle:(NSString *)title;
 + (UIView *)groupSectionHeaderViewWithTitle:(NSString *)title;
+// Untitled sections keep a few points of breathing room. Returning nil for
+// their header view makes UIKit paint its own light section fill, which shows
+// up as a pale band on the dark canvas — use this instead.
++ (UIView *)sectionSpacerView;
 
 // The shaped iOS 6 navigation button. The back variant has the pointed cap.
 + (UIButton *)barButtonWithTitle:(NSString *)title

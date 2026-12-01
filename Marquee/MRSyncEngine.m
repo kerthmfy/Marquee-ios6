@@ -580,7 +580,9 @@ static BOOL MRSyncActivitiesAreComplete(NSDictionary *activities) {
         entries = [json objectForKey:MRSyncTypeKey(type)];
     }
     if (entries == [NSNull null]) {
-        entries = @[];
+        // A null list says nothing about what still exists. Treating it as an
+        // empty list would remove every local item of this type.
+        return YES;
     }
     if (![entries isKindOfClass:[NSArray class]]) {
         if (error != NULL) {
@@ -624,6 +626,13 @@ static BOOL MRSyncActivitiesAreComplete(NSDictionary *activities) {
             [remoteIdentifiers addObject:
                 [NSString stringWithFormat:@"%ld:%ld", (long)type, (long)simklID]];
         }
+    }
+
+    if (remoteIdentifiers.count == 0) {
+        // Same reasoning one step further: an empty id list is not evidence
+        // that the category is empty. Leave the local items alone and let the
+        // next full sync reconcile them.
+        return YES;
     }
 
     for (MRMediaItem *item in self.libraryStore.items) {

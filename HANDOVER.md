@@ -34,7 +34,12 @@ make package FINALPACKAGE=1
 
 - Theos is expected at `~/theos` with the iOS 6.1 SDK.
 - Package output:
-  `packages/com.kerthmfy.marquee.app_1.0.1_iphoneos-arm.deb`
+  `packages/com.kerthmfy.marquee.app_1.0.5_iphoneos-arm.deb`
+- Icon art ships square and full-bleed with no `UIPrerenderedIcon`, so iOS 6
+  supplies the springboard mask and gloss itself.
+- After installing new icon art, delete
+  `/var/mobile/Library/Caches/com.apple.IconsCache/com.marquee.app*` and
+  respring, or SpringBoard keeps showing the old icon.
 - Version fields live in `control` and `Marquee/Resources/Info.plist`.
 
 ## Tests
@@ -118,5 +123,7 @@ Bump `control` and the Info.plist versions before a real publish.
 - No scrobbling, playback sessions, or real-time progress.
 - No calendar, DVD releases, trailers, comments, social features, or imports.
 - No push notifications, background sync, widgets, analytics, or crash reports.
-- App icon and launch image are temporary placeholders.
+- Brand art lives in `docs/brand/marquee-icon.svg` and
+  `docs/brand/marquee-ticket.svg`; the rendered icons and launch images are
+  committed under `Marquee/Resources/`.
 - No iPad hardware/screenshot verification yet.

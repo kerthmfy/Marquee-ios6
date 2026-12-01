@@ -37,6 +37,10 @@ typedef NS_ENUM(NSInteger, MRLayoutOrientation) {
                      availableHeight:(CGFloat)availableHeight;
 + (CGFloat)rowHeaderHeightForDeviceClass:(MRDeviceClass)deviceClass;
 + (CGFloat)contentMaxWidthForDeviceClass:(MRDeviceClass)deviceClass;
+// Offset from a full-width bar's left edge to the start of the centred content
+// column. Zero when the bar is the column (iPhone), positive on wider screens.
++ (CGFloat)contentColumnInsetForWidth:(CGFloat)width
+                          deviceClass:(MRDeviceClass)deviceClass;
 + (CGFloat)modalContentMaxWidthForDeviceClass:(MRDeviceClass)deviceClass;
 + (CGFloat)tabBarSelectionWidthForWidth:(CGFloat)width itemCount:(NSInteger)count;
 

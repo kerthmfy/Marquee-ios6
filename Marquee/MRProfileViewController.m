@@ -1184,6 +1184,10 @@ static NSString *MRProfileVersionText(void) {
     return section == (NSInteger)self.sections.count - 1 ? 24.0 : 0.0;
 }
 
+- (UIView *)tableView:(UITableView *)tableView viewForFooterInSection:(NSInteger)section {
+    return [MRAppearance sectionSpacerView];
+}
+
 - (NSString *)titleForSection:(NSInteger)section {
     switch ([self sectionKindAtIndex:section]) {
         case MRProfileSectionStats:
@@ -1202,7 +1206,7 @@ static NSString *MRProfileVersionText(void) {
 - (UIView *)tableView:(UITableView *)tableView viewForHeaderInSection:(NSInteger)section {
     NSString *title = [self titleForSection:section];
     if (title.length == 0) {
-        return nil;
+        return [MRAppearance sectionSpacerView];
     }
     return [MRAppearance groupSectionHeaderViewWithTitle:title];
 }

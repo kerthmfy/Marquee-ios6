@@ -335,7 +335,7 @@ static const NSInteger MRGenrePickerTypeCount = 3;
     NSString *title = [self tableView:tableView titleForHeaderInSection:section];
     return title.length > 0
         ? [MRAppearance groupSectionHeaderViewWithTitle:title]
-        : nil;
+        : [MRAppearance sectionSpacerView];
 }
 
 - (NSString *)tableView:(UITableView *)tableView titleForFooterInSection:(NSInteger)section {

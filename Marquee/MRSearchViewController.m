@@ -1366,7 +1366,7 @@ static NSString *MRSearchCommunityRating(NSDictionary *ratings) {
 - (UIView *)tableView:(UITableView *)tableView viewForHeaderInSection:(NSInteger)section {
     NSString *title = [self titleForSection:section];
     if (title.length == 0) {
-        return nil;
+        return [MRAppearance sectionSpacerView];
     }
     return [MRAppearance groupSectionHeaderViewWithTitle:title];
 }

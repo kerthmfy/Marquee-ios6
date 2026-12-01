@@ -78,6 +78,16 @@
     return deviceClass == MRDeviceClassTablet ? 720.0 : 320.0;
 }
 
++ (CGFloat)contentColumnInsetForWidth:(CGFloat)width
+                          deviceClass:(MRDeviceClass)deviceClass
+{
+    CGFloat contentWidth = [self contentMaxWidthForDeviceClass:deviceClass];
+    if (width <= contentWidth) {
+        return 0.0;
+    }
+    return floor((width - contentWidth) / 2.0);
+}
+
 + (CGFloat)modalContentMaxWidthForDeviceClass:(MRDeviceClass)deviceClass
 {
     return deviceClass == MRDeviceClassTablet ? 540.0 : 320.0;

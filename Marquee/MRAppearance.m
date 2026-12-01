@@ -122,7 +122,7 @@ static UIImage *MRBarButtonImage(CGFloat width, BOOL back, BOOL highlighted)
     CGColorSpaceRelease(space);
 
     CGContextSetFillColorWithColor(ctx,
-        [UIColor colorWithWhite:1.0 alpha:0.22].CGColor);
+        [UIColor colorWithWhite:1.0 alpha:0.10].CGColor);
     CGContextFillRect(ctx, CGRectMake(3.0, 1.5, width - 6.0, 1.0));
     CGContextRestoreGState(ctx);
 
@@ -172,8 +172,6 @@ static UIImage *MRSegmentImage(BOOL selected, BOOL highlighted)
     CGGradientRelease(gradient);
     CGColorSpaceRelease(space);
 
-    [[UIColor colorWithWhite:1.0 alpha:selected ? 0.06 : 0.035] setFill];
-    CGContextFillRect(ctx, CGRectMake(0.0, 0.0, 12.0, 1.0));
     [[UIColor colorWithWhite:0.0 alpha:0.45] setFill];
     CGContextFillRect(ctx, CGRectMake(0.0, height - 1.0, 12.0, 1.0));
 
@@ -203,13 +201,11 @@ static UIImage *MRSearchFieldImage(void)
 
     CGContextSaveGState(ctx);
     [path addClip];
-    [[UIColor colorWithWhite:0.985 alpha:1.0] setFill];
+    [[MRAppearance raisedFillColor] setFill];
     CGContextFillRect(ctx, rect);
-    [[UIColor colorWithWhite:1.0 alpha:0.9] setFill];
-    CGContextFillRect(ctx, CGRectMake(1.0, 1.0, 22.0, 1.0));
     CGContextRestoreGState(ctx);
 
-    [[UIColor colorWithWhite:0.0 alpha:0.45] setStroke];
+    [[UIColor colorWithWhite:0.0 alpha:0.55] setStroke];
     path.lineWidth = 1.0;
     [path stroke];
 
@@ -383,14 +379,6 @@ static UIBezierPath *MRCardOutlinePath(CGRect rect, BOOL first, BOOL last)
                                           hairline));
     }
 
-    if (self.first) {
-        CGContextSetFillColorWithColor(ctx,
-            [UIColor colorWithWhite:1.0 alpha:0.04].CGColor);
-        CGContextFillRect(ctx, CGRectMake(CGRectGetMinX(card) + 1.0,
-                                          CGRectGetMinY(card) + 1.0,
-                                          CGRectGetWidth(card) - 2.0,
-                                          hairline));
-    }
 }
 
 @end
@@ -434,9 +422,16 @@ static UIBezierPath *MRCardOutlinePath(CGRect rect, BOOL first, BOOL last)
     [super layoutSubviews];
     MRDeviceClass device =
         [MRLayout deviceClassForIdiom:[[UIDevice currentDevice] userInterfaceIdiom]];
-    CGFloat inset = [MRLayout rowSideInsetForDeviceClass:device];
-    self.titleLabel.frame = CGRectMake(inset, 9.0,
-                                       CGRectGetWidth(self.bounds) - inset * 2.0, 17.0);
+    CGFloat width = CGRectGetWidth(self.bounds);
+    // The bar itself spans the whole screen, but the cards it labels sit in a
+    // centred column. Line the title up with the cards' left edge instead of
+    // leaving it stranded at the screen edge. On iPhone the bar is the column,
+    // so the shipped inset is kept untouched.
+    CGFloat columnInset = [MRLayout contentColumnInsetForWidth:width deviceClass:device];
+    CGFloat inset = columnInset > 0.0
+        ? columnInset + MRSideInset
+        : [MRLayout rowSideInsetForDeviceClass:device];
+    self.titleLabel.frame = CGRectMake(inset, 9.0, width - inset * 2.0, 17.0);
 }
 
 - (void)drawRect:(CGRect)rect
@@ -471,8 +466,6 @@ static UIBezierPath *MRCardOutlinePath(CGRect rect, BOOL first, BOOL last)
         }
     }
 
-    [[UIColor colorWithWhite:1.0 alpha:0.040] setFill];
-    CGContextFillRect(ctx, CGRectMake(0.0, 0.0, width, hairline));
     [[UIColor colorWithWhite:0.0 alpha:0.70] setFill];
     CGContextFillRect(ctx, CGRectMake(0.0, height - hairline, width, hairline));
 }
@@ -565,12 +558,10 @@ static UIBezierPath *MRCardOutlinePath(CGRect rect, BOOL first, BOOL last)
         CGGradientRelease(gradient);
         CGColorSpaceRelease(space);
 
+        // Dark edges only: the bar should read as one charcoal slab instead of
+        // picking up a light rim under the status bar and above the content.
         [[UIColor colorWithWhite:0.0 alpha:0.92] setFill];
         CGContextFillRect(ctx, CGRectMake(0.0, 0.0, 1.0, 1.0));
-        [[UIColor colorWithWhite:1.0 alpha:0.10] setFill];
-        CGContextFillRect(ctx, CGRectMake(0.0, 1.0, 1.0, 1.0));
-        [[UIColor colorWithWhite:1.0 alpha:0.09] setFill];
-        CGContextFillRect(ctx, CGRectMake(0.0, MRNavigationBarHeight - 2.0, 1.0, 1.0));
         [[UIColor colorWithWhite:0.0 alpha:0.88] setFill];
         CGContextFillRect(ctx, CGRectMake(0.0, MRNavigationBarHeight - 1.0, 1.0, 1.0));
 
@@ -590,10 +581,12 @@ static UIBezierPath *MRCardOutlinePath(CGRect rect, BOOL first, BOOL last)
     UIGraphicsBeginImageContextWithOptions(size, YES, 0.0);
     CGContextRef ctx = UIGraphicsGetCurrentContext();
 
+    // Kept close to the canvas at the top: the old 56-grey start read as a
+    // light band sitting above the tab icons.
     NSArray *colors = @[
-        (__bridge id)MRColor(56, 56, 61).CGColor,
-        (__bridge id)MRColor(35, 35, 39).CGColor,
-        (__bridge id)MRColor(17, 17, 19).CGColor
+        (__bridge id)MRColor(43, 43, 48).CGColor,
+        (__bridge id)MRColor(28, 28, 32).CGColor,
+        (__bridge id)MRColor(15, 15, 17).CGColor
     ];
     CGFloat locations[] = { 0.0, 0.55, 1.0 };
     CGColorSpaceRef space = CGColorSpaceCreateDeviceRGB();
@@ -607,12 +600,10 @@ static UIBezierPath *MRCardOutlinePath(CGRect rect, BOOL first, BOOL last)
     CGGradientRelease(gradient);
     CGColorSpaceRelease(space);
 
-    // iOS 6 store bars had a hard dark top edge and a one-pixel inner
-    // highlight instead of a soft floating edge.
+    // iOS 6 store bars had a hard dark top edge. No inner highlight: on the
+    // dark canvas it read as a stray light band above the tab bar.
     [[UIColor colorWithWhite:0.0 alpha:0.88] setFill];
     CGContextFillRect(ctx, CGRectMake(0.0, 0.0, width, 1.0));
-    [[UIColor colorWithWhite:1.0 alpha:0.05] setFill];
-    CGContextFillRect(ctx, CGRectMake(0.0, 1.0, width, 1.0));
 
     // Faint brushed-metal columns keep the bar from reading as flat black.
     for (NSUInteger x = 0; x < (NSUInteger)width; x += 2) {
@@ -660,8 +651,6 @@ static UIBezierPath *MRCardOutlinePath(CGRect rect, BOOL first, BOOL last)
 
     [[UIColor colorWithWhite:0.0 alpha:0.78] setFill];
     CGContextFillRect(ctx, CGRectMake(0.0, 0.0, selectionWidth, 1.0));
-    [[UIColor colorWithWhite:1.0 alpha:0.06] setFill];
-    CGContextFillRect(ctx, CGRectMake(0.0, 1.0, selectionWidth, 1.0));
     [[UIColor colorWithWhite:0.0 alpha:0.55] setFill];
     CGContextFillRect(ctx, CGRectMake(0.0, MRTabBarHeight - 1.0, selectionWidth, 1.0));
     [[UIColor colorWithWhite:0.0 alpha:0.72] setFill];
@@ -966,8 +955,7 @@ static UIBezierPath *MRCardOutlinePath(CGRect rect, BOOL first, BOOL last)
     [control setTitleTextAttributes:active forState:UIControlStateHighlighted];
 }
 
-+ (void)styleSearchBar:(UISearchBar *)searchBar
-{
++ (void)styleSearchBar:(UISearchBar *)searchBar{
     if (!searchBar) {
         return;
     }
@@ -979,6 +967,15 @@ static UIBezierPath *MRCardOutlinePath(CGRect rect, BOOL first, BOOL last)
                                     forState:UIControlStateHighlighted];
     searchBar.tintColor = [UIColor colorWithWhite:0.32 alpha:1.0];
     searchBar.barStyle = UIBarStyleBlack;
+
+    // The field is dark now, so the text and keyboard have to follow.
+    for (UIView *view in searchBar.subviews) {
+        if ([view isKindOfClass:[UITextField class]]) {
+            UITextField *field = (UITextField *)view;
+            field.textColor = [self ink];
+            field.keyboardAppearance = UIKeyboardAppearanceAlert;
+        }
+    }
 }
 
 + (void)styleCardView:(UIView *)view first:(BOOL)first last:(BOOL)last
@@ -1027,6 +1024,15 @@ static UIBezierPath *MRCardOutlinePath(CGRect rect, BOOL first, BOOL last)
 + (UIView *)groupSectionHeaderViewWithTitle:(NSString *)title
 {
     return [[MRSectionHeaderView alloc] initWithTitle:title pinstripe:YES];
+}
+
++ (UIView *)sectionSpacerView
+{
+    UIView *view = [[UIView alloc] initWithFrame:CGRectZero];
+    view.backgroundColor = [UIColor clearColor];
+    view.opaque = NO;
+    view.userInteractionEnabled = NO;
+    return view;
 }
 
 + (UIButton *)barButtonWithTitle:(NSString *)title
