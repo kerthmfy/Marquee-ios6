@@ -1,6 +1,6 @@
-Package: com.kerthmfy.marquee.app
+Package: dev.kerthmfy.marquee
 Name: Marquee
-Version: 1.0.5
+Version: 1.0.6
 Architecture: iphoneos-arm
 Description: A standalone Simkl client for iOS 6.
 Maintainer: kerthmfy
@@ -11,3 +11,4 @@ Homepage: https://github.com/kerthmfy/Marquee-ios6
 Icon: https://kerthmfy.github.io/repo/assets/icons/marquee.png
 Depiction: https://kerthmfy.github.io/repo/p/marquee/
 Tag: purpose::application
+Replaces: com.kerthmfy.marquee.app (<< 1.0.6)

@@ -34,7 +34,7 @@ make package FINALPACKAGE=1
 
 - Theos is expected at `~/theos` with the iOS 6.1 SDK.
 - Package output:
-  `packages/com.kerthmfy.marquee.app_1.0.5_iphoneos-arm.deb`
+  `packages/dev.kerthmfy.marquee_<version>_iphoneos-arm.deb`
 - Icon art ships square and full-bleed with no `UIPrerenderedIcon`, so iOS 6
   supplies the springboard mask and gloss itself.
 - After installing new icon art, delete
@@ -55,7 +55,7 @@ Expected result: `All tests passed.`
 Test device: iPhone 4S, iOS 6.1.3, `root@192.168.100.110`.
 
 ```sh
-scp packages/com.kerthmfy.marquee.app_1.0.1_iphoneos-arm.deb \
+scp packages/dev.kerthmfy.marquee_<version>_iphoneos-arm.deb \
     root@192.168.100.110:/tmp/marquee.deb
 ssh root@192.168.100.110 \
     "dpkg -i /tmp/marquee.deb; killall Marquee; sblaunch -p com.marquee.app"

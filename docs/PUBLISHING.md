@@ -45,7 +45,7 @@ for its icon cache, so it has to move too or the home screen keeps the old art.
 ```sh
 export THEOS=$HOME/theos
 make package FINALPACKAGE=1
-# -> packages/com.kerthmfy.marquee.app_1.0.3_iphoneos-arm.deb
+# -> packages/dev.kerthmfy.marquee_<version>_iphoneos-arm.deb
 ```
 
 ### 3. Test
@@ -104,7 +104,7 @@ live. What `--push` does:
 
 ```sh
 gh api repos/kerthmfy/repo/pages/builds/latest --jq .status   # wait for "built"
-git -C ../repo show HEAD:docs/Packages | grep -A2 "^Package: com.kerthmfy.marquee.app"
+git -C ../repo show HEAD:docs/Packages | grep -A2 "^Package: dev.kerthmfy.marquee"
 ```
 
 Then on the device: Cydia → Sources → pull down to refresh. The package shows
@@ -135,7 +135,7 @@ the new version. If it does not, the Pages build is usually still running.
 1. Write the package's `control`:
 
    ```
-   Package: com.kerthmfy.mything
+   Package: dev.kerthmfy.mything
    Name: My Thing
    Version: 1.0
    Architecture: iphoneos-arm
@@ -158,7 +158,7 @@ the new version. If it does not, the Pages build is usually still running.
    ```json
    {
      "slug": "mything",
-     "package": "com.kerthmfy.mything",
+     "package": "dev.kerthmfy.mything",
      "tag": "Short category label",
      "description": ["First paragraph.", "Second paragraph."],
      "minimum_os": "6.0",
